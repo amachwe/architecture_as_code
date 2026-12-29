@@ -1,0 +1,105 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "$id": "agent_tool_arch_main",
+  "title": "Enabling Agents with Access to Systems, Data, and Knowledge.",
+  "description": "Architecture for different capability access for agents.",
+  "nodes": [
+    {
+      "unique-id": "agent-harness",
+      "name": "Agent Harness",
+      "description": "Agent harness that contains the MCP client.",
+      "node-type": "service",
+      "harness-version": "v1.0",
+      "harness-vendor": "SELF",
+      "interfaces": [
+        {
+          "unique-id": "agent-harness-interface"
+        }
+      ],
+      "metadata": []
+    },
+    {
+      "unique-id": "mcp-client",
+      "name": "MCP Client",
+      "description": "MCP Client that invokes the tool.",
+      "node-type": "service",
+      "mcp-client-version": "v1.0",
+      "mcp-client-vendor": "SELF",
+      "interfaces": [
+        {
+          "unique-id": "mcp-client-interface"
+        }
+      ],
+      "metadata": []
+    },
+    {
+      "unique-id": "mcp-server",
+      "name": "MCP Server",
+      "description": "MCP Server that hosts the tool.",
+      "node-type": "service",
+      "mcp-server-vendor": "v2.0",
+      "mcp-server-version": "FastMCP",
+      "interfaces": [
+        {
+          "unique-id": "mcp-server-interface",
+          "url": "localhost:8000/mcp"
+        }
+      ],
+      "metadata": []
+    },
+    {
+      "unique-id": "tool",
+      "name": "Example Tool",
+      "description": "An example of a tool that provides some capabilities to the AI model.",
+      "node-type": "system",
+      "language": "python",
+      "version": "v0.1",
+      "target-apis": ["test_api/v1/invoke"],
+      "metadata": []
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "tool-deployed-on-mcp-server",
+      "description": "Tool code is deployed on an MCP Server.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "mcp-server",
+          "nodes": ["tool"]
+        }
+      },
+      "protocol": "SocketIO",
+      "metadata": []
+    },
+    {
+      "unique-id": "mcp-client-deployed-in-agent-harness",
+      "description": "MCP client deployed in agent harness that allows the agent to access tools hosted on one or more MCP servers.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "agent-harness",
+          "nodes": ["mcp-client"]
+        }
+      },
+      "protocol": "SocketIO",
+      "metadata": []
+    },
+    {
+      "unique-id": "mcp-client-server",
+      "description": "MCP client accessing MCP server.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "mcp-client",
+            "interfaces": ["mcp-client-interface"]
+          },
+          "destination": {
+            "node": "mcp-server",
+            "interfaces": ["mcp-server-interface"]
+          }
+        }
+      },
+      "protocol": "SocketIO",
+      "metadata": []
+    }
+  ]
+}

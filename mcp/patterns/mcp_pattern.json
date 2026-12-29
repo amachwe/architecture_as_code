@@ -1,0 +1,387 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "$id": "mcp_pattern",
+  "title": "MCP Pattern",
+  "description": "MCP Pattern for agent-tool interactions.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "agent-harness"
+            },
+            "description": {
+              "type": "string"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string"
+            },
+            "harness-version": {
+              "type": "string"
+            },
+            "harness-vendor": {
+              "type": "string"
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "unique-id": {
+                      "const": "agent-harness-interface"
+                    }
+                  },
+                  "required": [
+                    "unique-id"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "harness-vendor",
+            "harness-version",
+            "interfaces"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mcp-client"
+            },
+            "description": {
+              "type": "string"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string"
+            },
+            "mcp-client-vendor": {
+              "type": "string"
+            },
+            "mcp-client-version": {
+              "type": "string"
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "unique-id": {
+                      "const": "mcp-client-interface"
+                    }
+                  },
+                  "required": [
+                    "unique-id"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "mcp-client-vendor",
+            "mcp-client-version",
+            "interfaces"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mcp-server"
+            },
+            "description": {
+              "type": "string"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string"
+            },
+            "mcp-server-vendor": {
+              "type": "string"
+            },
+            "mcp-server-version": {
+              "type": "string"
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "unique-id": {
+                      "const": "mcp-server-interface"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "unique-id",
+                    "url"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "mcp-server-vendor",
+            "mcp-server-version",
+            "interfaces"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "tool"
+            },
+            "description": {
+              "type": "string"
+            },
+            "node-type": {
+              "const": "system"
+            },
+            "name": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "target-apis": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "language",
+            "target-apis"
+          ]
+        }
+      ],
+      "items": {
+        "oneOf": [{
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "python-library"
+            },
+            "description": {
+              "type": "string"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string"
+            },
+            "library-version": {
+              "type": "string"
+            },
+            "library-vendor": {
+              "type": "string"
+            }
+            
+          }
+        }]
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "oneOf": [
+            {
+              "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/relationship",
+              "type": "object",
+              "properties": {
+                "unique-id": {
+                  "const": "tool-deployed-on-mcp-server"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "protocol": {
+                  "type": "string"
+                },
+                "relationship-type": {
+                  "const": {
+                    "deployed-in": {
+                      "container": "mcp-server",
+                      "nodes": [
+                        "tool"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "description",
+                "protocol",
+                "relationship-type"
+              ]
+            },
+            {
+              "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/relationship",
+              "type": "object",
+              "properties": {
+                "unique-id": {
+                  "const": "tool-published-as-python-library"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "relationship-type": {
+                  "const": {
+                    "deployed-in": {
+                      "container": "python-library",
+                      "nodes": [
+                        "tool"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "description",
+                "relationship-type"
+              ]
+            }
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mcp-client-deployed-in-agent-harness"
+            },
+            "description": {
+              "type": "string"
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "relationship-type": {
+              "const": {
+                "deployed-in": {
+                  "container": "agent-harness",
+                  "nodes": [
+                    "mcp-client"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "description",
+            "protocol",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mcp-client-server"
+            },
+            "description": {
+              "type": "string"
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "relationship-type": {
+              "type": "object",
+              "properties": {
+                "connects": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "node": {
+                          "const": "mcp-client"
+                        },
+                        "interfaces": {
+                          "const": [
+                            "mcp-client-interface"
+                          ]
+                        }
+                      }
+                    },
+                    "destination": {
+                      "type": "object",
+                      "properties": {
+                        "node": {
+                          "const": "mcp-server"
+                        },
+                        "interfaces": {
+                          "const": [
+                            "mcp-server-interface"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "description",
+            "protocol",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}
