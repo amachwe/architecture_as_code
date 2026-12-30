@@ -186,7 +186,16 @@
             "target-apis": {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "object",
+                "properties": {
+                  "url": {"type":"string"},
+                  "controls": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "url", "controls"
+                ]
               }
             }
           },
