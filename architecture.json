@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "unique-id": "agent-harness",
+      "description": "[[ DESCRIPTION ]]",
+      "node-type": "service",
+      "name": "[[ NAME ]]",
+      "harness-version": "[[ HARNESS_VERSION ]]",
+      "harness-vendor": "[[ HARNESS_VENDOR ]]",
+      "interfaces": [
+        {
+          "unique-id": "agent-harness-interface"
+        }
+      ]
+    },
+    {
+      "unique-id": "mcp-client",
+      "description": "[[ DESCRIPTION ]]",
+      "node-type": "service",
+      "name": "[[ NAME ]]",
+      "mcp-client-vendor": "[[ MCP_CLIENT_VENDOR ]]",
+      "mcp-client-version": "[[ MCP_CLIENT_VERSION ]]",
+      "interfaces": [
+        {
+          "unique-id": "mcp-client-interface"
+        }
+      ]
+    },
+    {
+      "unique-id": "mcp-server",
+      "description": "[[ DESCRIPTION ]]",
+      "node-type": "service",
+      "name": "[[ NAME ]]",
+      "mcp-server-vendor": "[[ MCP_SERVER_VENDOR ]]",
+      "mcp-server-version": "[[ MCP_SERVER_VERSION ]]",
+      "interfaces": [
+        {
+          "unique-id": "mcp-server-interface",
+          "url": "[[ URL ]]",
+          "controls": {
+            "config-url": "control/mcp_controls.json"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "tool",
+      "description": "[[ DESCRIPTION ]]",
+      "node-type": "system",
+      "name": "[[ NAME ]]",
+      "language": "[[ LANGUAGE ]]",
+      "version": "[[ VERSION ]]",
+      "target-apis": [
+        {
+          "url":"http://example.com/v1"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "mcp-client-deployed-in-agent-harness",
+      "description": "[[ DESCRIPTION ]]",
+      "protocol": "[[ PROTOCOL ]]",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "agent-harness",
+          "nodes": [
+            "mcp-client"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "mcp-client-server",
+      "description": "[[ DESCRIPTION ]]",
+      "protocol": "[[ PROTOCOL ]]",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "mcp-client",
+            "interfaces": [
+              "mcp-client-interface"
+            ]
+          },
+          "destination": {
+            "node": "mcp-server",
+            "interfaces": [
+              "mcp-server-interface"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "mcp_pattern"
+}
